@@ -26,10 +26,16 @@ public class ProdutoController {
 	public List<Produto> listar() {
 	    return repository.findAll();
 	}
+	
 	@PostMapping("/produtos")
-	@ResponseStatus(HttpStatus.CREATED)
-	public Produto cadastrar(@RequestBody Produto produto) {
-	    return repository.save(produto);
+		public ResponseEntity<Produto> cadastrar(@RequestBody Produto produto) {
+		    if (repository.existsById(produto.getCodigo())) {
+		        return ResponseEntity.badRequest().build();
+		    }
+	
+		    Produto salvo = repository.save(produto);
+		    return ResponseEntity.status(HttpStatus.CREATED).body(salvo)
+		
 	}
 	
 	@GetMapping("/produtos/{codigo}")
