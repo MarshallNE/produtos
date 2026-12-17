@@ -1,75 +1,75 @@
-# 📦 Meu projeto de produtos
+# 📦 API RESTful de Produtos
 
-Este é um projeto que estou construindo para aprender, na prática, como funciona uma API com Java e Spring Boot. Com ele, dá para cadastrar produtos e depois consultar, atualizar ou excluir cada um.
+API para gerenciamento de produtos com operações **CRUD** (*Create, Read, Update, Delete*), implementadas em Java e Spring Boot. Este é o primeiro projeto desenvolvido em Java.
 
-OBS: Primeiro contato/projeto com JAVA.
+## ⚙️ Stack utilizada
 
-Ainda é um projeto de estudo, então algumas partes podem evoluir com o tempo. O objetivo é ir aprendendo e melhorando uma etapa de cada vez. 🌱
+| Categoria | Tecnologia |
+|---|---|
+| Linguagem | Java 25 |
+| Framework | Spring Boot 4.2.0 |
+| Framework web | Spring Web MVC |
+| Persistência e acesso a dados | Spring Data JPA |
+| Banco de dados | H2 em memória |
+| Gerenciamento de build e dependências | Maven Wrapper |
 
-## O que dá para fazer
+## ✨ Recursos da API
 
-- Ver todos os produtos cadastrados
-- Cadastrar um produto
-- Buscar um produto pelo código
-- Atualizar os dados de um produto
-- Excluir um produto
+- Endpoint para listar produtos
+- Endpoint para cadastrar produtos
+- Endpoint para consultar um produto por código
+- Endpoint para atualizar um produto existente
+- Endpoint para excluir um produto
 
-## O que estou usando
+## 🚀 Execução
 
-- **Java 25** para escrever o programa
-- **Spring Boot 4.2.0** para iniciar a aplicação
-- **Spring Web MVC** para receber as requisições da API
-- **Spring Data JPA** para conversar com o banco
-- **H2** como banco de dados em memória
-- **Maven Wrapper** para executar o projeto
+**Pré-requisito:** JDK 25 instalado.
 
-## Como iniciar
+Na raiz do projeto, execute:
 
-É preciso ter o **JDK 25** instalado. Abra o terminal na pasta do projeto e rode o comando correspondente ao seu sistema:
-
-**Windows**
+### Windows
 
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
-**Linux ou macOS**
+### Linux ou macOS
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-Quando a aplicação iniciar, ela estará disponível em `http://localhost:8080`.
+Após a inicialização, a aplicação fica disponível em `http://localhost:8080`.
 
-Para rodar o teste que acompanha o projeto:
+Para executar os testes automatizados:
 
-**Windows**
+### Windows
 
 ```powershell
 .\mvnw.cmd test
 ```
 
-**Linux ou macOS**
+### Linux ou macOS
 
 ```bash
 ./mvnw test
 ```
 
-## Rotas da API
+## 🔌 Endpoints HTTP
 
-| Método | Endereço | Para que serve |
-|---|---|---|
-| `GET` | `/produtos` | Mostra todos os produtos |
-| `POST` | `/produtos` | Cadastra um produto |
-| `GET` | `/produtos/{codigo}` | Busca um produto pelo código |
-| `PUT` | `/produtos/{codigo}` | Atualiza um produto existente |
-| `DELETE` | `/produto/{codigo}` | Exclui um produto |
+| Método | Rota | Operação | Respostas principais |
+|---|---|---|---|
+| `GET` | `/produtos` | Consulta a coleção de produtos | `200 OK` |
+| `POST` | `/produtos` | Cria um produto | `201 Created` |
+| `GET` | `/produtos/{codigo}` | Consulta um produto por identificador | `200 OK` ou `404 Not Found` |
+| `PUT` | `/produtos/{codigo}` | Atualiza um produto existente | `200 OK` ou `400 Bad Request` |
+| `DELETE` | `/produto/{codigo}` | Remove um produto por identificador | `200 OK` ou `400 Bad Request` |
 
-A rota `DELETE` está no singular (`/produto`); as outras usam `/produtos`. Por enquanto, use o endereço exatamente como está na tabela.
+> A rota `DELETE` está definida no singular: `/produto/{codigo}`.
 
-## Exemplo de produto
+## 📄 Payload JSON
 
-Para cadastrar ou atualizar um produto, envie um JSON como este:
+As operações `POST` e `PUT` recebem um payload JSON com os campos da entidade `Produto`:
 
 ```json
 {
@@ -80,14 +80,20 @@ Para cadastrar ou atualizar um produto, envie um JSON como este:
 }
 ```
 
-No Postman, escolha `POST` ou `PUT`, abra **Body → raw → JSON**, cole o conteúdo e envie. Para atualizar, use o código do produto no endereço, por exemplo `http://localhost:8080/produtos/1`, e mude os dados do JSON.
+O campo `codigo` é o identificador da entidade e deve ser informado no payload de cadastro. Nas requisições `PUT`, o código da URL é usado como identificador do produto atualizado.
 
-O código é informado manualmente no campo `codigo`.
+No Postman, selecione o método HTTP e a rota. Para `POST` e `PUT`, configure **Body → raw → JSON** e envie o payload.
 
-## Sobre o banco
+### Exemplos de requisição
 
-O projeto usa o H2 em memória. Isso é prático para aprender e testar sem instalar outro banco, mas os produtos cadastrados desaparecem quando a aplicação é encerrada ou reiniciada.
+```text
+GET    http://localhost:8080/produtos
+GET    http://localhost:8080/produtos/1
+POST   http://localhost:8080/produtos
+PUT    http://localhost:8080/produtos/1
+DELETE http://localhost:8080/produto/1
+```
 
----
+## 🗃️ Persistência
 
-Feito com curiosidade e vontade de aprender, uma parte de cada vez. ✨
+A aplicação utiliza o H2 como banco de dados em memória. Os registros ficam disponíveis durante a execução da aplicação e são descartados quando ela é encerrada.
