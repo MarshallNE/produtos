@@ -97,3 +97,5 @@ DELETE http://localhost:8080/produto/1
 ## 🗃️ Persistência
 
 A aplicação utiliza o H2 como banco de dados em memória. Os registros ficam disponíveis durante a execução da aplicação e são descartados quando ela é encerrada.
+
+[Documentação REST API](./DocumentaçãoRESTAPI.md)
